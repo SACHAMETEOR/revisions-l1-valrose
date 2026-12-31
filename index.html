@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Révisions L1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Révisions L1 — Campus Valrose</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-py: #38bdf8;
+      --accent-an: #818cf8;
+      --accent-al: #34d399;
+      --tip-bg: rgba(56, 189, 248, 0.08);
+      --tip-border: rgba(56, 189, 248, 0.25);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent-py: #0284c7;
+      --accent-an: #4f46e5;
+      --accent-al: #059669;
+      --tip-bg: rgba(2, 132, 199, 0.07);
+      --tip-border: rgba(2, 132, 199, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 40px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-py);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .theme-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: background 0.15s ease;
+    }
+
+    .theme-btn:hover { background: var(--bg-card-hover); }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover, .card:active {
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .card[data-ue="spuf100"]:hover { border-color: var(--accent-py); }
+    .card[data-ue="spum100"]:hover { border-color: var(--accent-an); }
+    .card[data-ue="spum101"]:hover { border-color: var(--accent-al); }
+
+    .badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .badge-py { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .badge-an { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+    .badge-al { background: linear-gradient(135deg, #059669, #34d399); }
+
+    .card-body { flex: 1; min-width: 0; }
+
+    .card-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .arrow {
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .tip {
+      margin-top: 22px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    .tip strong { display: block; margin-bottom: 6px; }
+    .tip ul { margin: 0; padding-left: 18px; color: var(--text-muted); }
+    .tip li { margin-bottom: 4px; }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <div class="eyebrow">Université Côte d’Azur · L1 SPINF1</div>
+        <h1>Révisions L1 — Campus Valrose</h1>
+        <p class="subtitle">Tes 3 portails de révision interactifs, accessibles partout sur téléphone et ordinateur.</p>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer de thème">☀️</button>
+    </header>
+
+    <section class="grid" aria-label="Matières disponibles">
+      <a class="card" data-ue="spuf100" href="./spuf100/">
+        <div class="badge badge-py" aria-hidden="true">PY</div>
+        <div class="card-body">
+          <div class="card-code">SPUF100 · Informatique</div>
+          <div class="card-title">Bases de l’informatique 1</div>
+          <p class="card-desc">Python, binaire, algorithmique, exercices et examens corrigés.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+      </a>
+
+      <a class="card" data-ue="spum100" href="./spum100/">
+        <div class="badge badge-an" aria-hidden="true">∫f</div>
+        <div class="card-body">
+          <div class="card-code">SPUM100 · Analyse</div>
+          <div class="card-title">Introduction à l’analyse</div>
+          <p class="card-desc">Cours Ch. 1–8, coach de rédaction, annales corrigées et 2 examens blancs 2h.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+      </a>
+
+      <a class="card" data-ue="spum101" href="./spum101/">
+        <div class="badge badge-al" aria-hidden="true">λI</div>
+        <div class="card-body">
+          <div class="card-code">SPUM101 · Algèbre linéaire</div>
+          <div class="card-title">Introduction à l’algèbre linéaire</div>
+          <p class="card-desc">Systèmes, matrices, espaces vectoriels, flashcards et annales.</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+      </a>
+    </section>
+
+    <aside class="tip">
+      <strong>Astuce : épingler ce portail sur ton écran d’accueil</strong>
+      <ul>
+        <li><strong>iPhone (Safari) :</strong> touche le bouton <em>Partager</em> puis <em>Sur l’écran d’accueil</em>.</li>
+        <li><strong>Android (Chrome) :</strong> touche le menu <em>⋮</em> puis <em>Ajouter à l’écran d’accueil</em>.</li>
+      </ul>
+    </aside>
+
+    <footer>Progression sauvegardée localement sur chaque appareil (export/import JSON disponible dans chaque site).</footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const saved = localStorage.getItem("l1-portal-theme");
+      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+
+      function syncIcon() {
+        btn.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+      }
+      syncIcon();
+
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("l1-portal-theme", next);
+        syncIcon();
+      });
+    })();
+  </script>
+</body>
+</html>

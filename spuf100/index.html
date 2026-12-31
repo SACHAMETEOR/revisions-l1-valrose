@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPUF100 — Atelier de révision Python | Bases de l'informatique 1</title>
+  <meta name="description" content="Portail local hors-ligne de révision pour Bases de l'informatique 1 (SPUF100), L1 SPINF1 Université Côte d'Azur — cours d'Olivier Baldellon.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Barre latérale fixe -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PY</div>
+        <div class="brand-text">
+          <div class="brand-title">SPUF100</div>
+          <div class="brand-sub">Bases de l'info 1 · Valrose</div>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Fermer le menu">✕</button>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-head">
+          <span>Progression globale</span>
+          <strong id="sidebar-progress-pct">0 %</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-progress-track">
+          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="sidebar-progress-meta" id="sidebar-progress-meta">0 / 10 chapitres maîtrisés</div>
+      </div>
+
+      <nav class="nav-list" id="main-nav">
+        <button class="nav-item is-active" type="button" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span class="nav-label">Tableau de bord</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="courses">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span class="nav-label">Fiches de cours</span>
+          <span class="nav-count">0–9</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="linter">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span class="nav-label">Vérificateur Python</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="binary">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h2v6"/><path d="M13 9h4v6h-4z"/></svg>
+          </span>
+          <span class="nav-label">Binaire 8 bits</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="quiz">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <span class="nav-label">Lire du code &amp; Bugs</span>
+          <span class="nav-count">14</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="annales">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span class="nav-label">Annales corrigées</span>
+          <span class="nav-count">12</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="flashcards">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="13" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+          </span>
+          <span class="nav-label">15 Algos réflexes</span>
+        </button>
+
+        <button class="nav-item" type="button" data-view="mock-exam">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M9 2h6"/></svg>
+          </span>
+          <span class="nav-label">Examen blanc 2h</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-mini-timer is-hidden" id="sidebar-mini-timer">
+          <span class="timer-dot" aria-hidden="true"></span>
+          <span>Chrono :</span>
+          <strong id="sidebar-timer-text">02:00:00</strong>
+        </div>
+        <div class="sidebar-note">
+          Mode hors-ligne actif.<br>
+          Sauvegarde locale automatique.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Ouvrir le menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <div class="search-wrap" id="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" class="search-input" type="search" placeholder="Rechercher notion, fonction, chapitre, annale… (Ctrl+K)" autocomplete="off" aria-label="Rechercher dans le site">
+            <kbd class="search-kbd" aria-hidden="true">Ctrl+K</kbd>
+            <div id="search-results" class="search-results is-hidden" role="listbox" aria-label="Résultats de recherche"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-export-json" class="btn btn-ghost btn-sm" type="button" title="Exporter la progression en JSON">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hide-sm">Exporter</span>
+          </button>
+
+          <button id="btn-import-json" class="btn btn-ghost btn-sm" type="button" title="Importer une progression JSON">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="hide-sm">Importer</span>
+          </button>
+          <input id="import-file-input" type="file" accept="application/json,.json" class="sr-only" tabindex="-1">
+
+          <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Basculer entre thème sombre et clair" title="Changer de thème">
+            <span id="theme-icon" aria-hidden="true">☀</span>
+            <span id="theme-label" class="hide-sm">Clair</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="app-view" class="app-view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/data-chapters.js"></script>
+  <script defer src="js/data-chapter-extras-1.js"></script>
+  <script defer src="js/data-chapter-extras-2.js"></script>
+  <script defer src="js/data-course-deep-1.js"></script>
+  <script defer src="js/data-course-deep-2.js"></script>
+  <script defer src="js/data-exercises.js"></script>
+  <script defer src="js/views.js"></script>
+</body>
+</html>
